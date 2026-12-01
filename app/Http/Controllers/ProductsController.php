@@ -9,7 +9,7 @@ class ProductsController extends Controller
 {
     public function afficherList()
     {
-        // recuperer data
+        // recuperer data bd
         $prods = Product::all();
 
         // envoyer data à la vue
@@ -32,14 +32,37 @@ class ProductsController extends Controller
     public function store(Request $req)
     {
         // recuperer data form
-        // dd($req->input("pp"));
-
         // creer un nouveau produit dans la BD
         Product::create([
-            "title"=> $req->input("tt"),
-            "price"=> $req->input("pp"),
+            'title' => $req->input('tt'),
+            'price' => $req->input('pp'),
         ]);
-        
-        return redirect('/products');
+
+        return redirect('/products')
+            ->with('success', 'Le produit ajouté avec succès !');
+    }
+
+    // afficher le formulaire de modification
+    public function edit($id)
+    {
+        $prod = Product::findOrFail($id);
+
+        return view('products.edit', compact('prod'));
+    }
+
+    public function update(Request $req, $id)
+    {
+        // 3 donné inputs: titre , prix , id
+        // $id = $r->input("id");
+
+        $p = Product::findOrFail($id);
+        $p->update([
+            'title' => $req->input('tt'),
+            'price' => $req->pp,
+        ]);
+
+        return redirect('/products')
+            ->with('success', 'Le produit <b>'.$p->title.'</b> modifié avec succès !');
+
     }
 }

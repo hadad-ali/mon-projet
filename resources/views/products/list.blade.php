@@ -4,7 +4,11 @@
 @section('contenu')
     <h1>liste des produits</h1>
 
-    $prods = [Produit1(id,title),Produit2(id,title)]
+    @if (session('success'))
+        <p class="alert alert-success">
+            {!! session('success') !!}
+        </p>
+    @endif
 
 
     <table class="table table-striped">
@@ -12,12 +16,16 @@
             <th>id</th>
             <th>title</th>
             <th>price</th>
+            <th>actions</th>
         </tr>
         @foreach ($prods as $p)
             <tr>
                 <td>{{ $p->id }}</td>
                 <td>{{ $p->title }}</td>
                 <td>{{ $p->price }}</td>
+                <td>
+                    <a href="/products/edit/{{ $p->id }}">modifier</a>
+                </td>
             </tr>
         @endforeach
 

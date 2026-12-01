@@ -39,10 +39,27 @@ Route::get('/about-us', function () {
 
 Route::get("/users", [UserController::class, "afficherList"]);
 
+
+
+// afficher la liste des produits dans un tableau html
 Route::get('/products',[ProductsController::class,"afficherList"]);
 
+// afficher la page détail produit
 Route::get('/product/{id}',[ProductsController::class,"afficherDetail"]);
 
 // afficher le formulaire d'ajout
 Route::get('/products/create',[ProductsController::class,"create"]);
+// traitement du formulaire d'ajout
 Route::post('/store',[ProductsController::class,"store"]);
+
+// afficher le formulaire de modification
+Route::get('/products/edit/{id}',[ProductsController::class,"edit"]);
+// traitement du formulaire de modification
+Route::put('/update/{id}',[ProductsController::class,"update"]);
+
+
+// CRUD (7 routes , 7 fonctions , 4 views)
+// GET : pour affichage
+// POST : pour créate
+// PUT : pour modification
+// DELETE : pour suppression
