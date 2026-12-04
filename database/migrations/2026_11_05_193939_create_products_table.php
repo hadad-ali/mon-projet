@@ -11,12 +11,14 @@ return new class extends Migration
      */
     public function up(): void
     {
+        // php artisan make:migration create_products_table
         Schema::create('products', function (Blueprint $table) {
             $table->id();
             $table->string('title');
             $table->integer('price')->default(50);
             $table->timestamps();
         });
+        // php artisan migrate
     }
 
     /**

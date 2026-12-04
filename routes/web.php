@@ -57,6 +57,8 @@ Route::get('/products/edit/{id}',[ProductsController::class,"edit"]);
 // traitement du formulaire de modification
 Route::put('/update/{id}',[ProductsController::class,"update"]);
 
+// supprimer un produit par id
+Route::delete('/products/delete/{id}',[ProductsController::class,"supprimer"]);
 
 // CRUD (7 routes , 7 fonctions , 4 views)
 // GET : pour affichage

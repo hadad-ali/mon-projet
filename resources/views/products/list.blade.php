@@ -25,6 +25,12 @@
                 <td>{{ $p->price }}</td>
                 <td>
                     <a href="/products/edit/{{ $p->id }}">modifier</a>
+                    
+                    <form action="/products/delete/{{ $p->id }}" method="POST">
+                        @csrf
+                        @method("delete")
+                        <button type="submit">supprimer </button>
+                    </form>
                 </td>
             </tr>
         @endforeach

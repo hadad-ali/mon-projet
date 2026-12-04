@@ -65,4 +65,14 @@ class ProductsController extends Controller
             ->with('success', 'Le produit <b>'.$p->title.'</b> modifié avec succès !');
 
     }
+
+    public function supprimer($id)
+    {
+        $p = Product::findOrFail($id);
+        $p->delete();
+
+        return redirect('/products')
+            ->with('success', 'Le produit <b>'.$p->title.'</b> supprimé avec succès !');
+
+    }
 }
